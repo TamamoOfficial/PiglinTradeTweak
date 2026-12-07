@@ -1,90 +1,83 @@
 # Piglin Trade Tweak
 
-**Author:** Tamamo_Official
-**Minecraft:** 1.21.1 · **NeoForge:** 21.1.268
+**作者：** Tamamo_Official
+**Minecraft：** 1.21.1 · **NeoForge：** 21.1.268
 
-Reworks vanilla piglin bartering in three ways.
+重做原版猪灵以物易物，共三处改动。
 
-## What changes
+## 改动内容
 
-### 1. Baby piglins stop hoarding gold
-Babies no longer pick up gold ingots from the ground, so they can no longer stare at a dropped
-ingot and let it vanish. The ingot simply stays where it is.
+### 1. 幼年猪灵不再囤积金锭
+幼年猪灵不会再从地上捡起金锭，因此也不会出现“端详一阵然后把金锭凭空吞掉”的情况，金锭会原样留在地上。
 
-They can still be given gold by command — vanilla piglins never exposed their 8 slot inventory to
-`/item`, so this mod adds it:
+它们仍然可以用命令塞入金锭——原版猪灵从没把它的 8 格背包暴露给 `/item`，本模组补上了这个能力：
 
 ```
 /item replace entity @e[type=piglin,limit=1] container.0 with gold_ingot 16
 ```
 
-`container.0` … `container.7` map to the piglin inventory; the vanilla equipment slots
-(`weapon`, `weapon.offhand`, `armor.*`) keep working as before.
+`container.0` … `container.7` 对应猪灵背包；原版装备槽（`weapon`、`weapon.offhand`、`armor.*`）行为不变。
 
-### 2. Adults barter whole stacks
-An adult piglin scoops up a whole stack of gold at once (up to 64, one item entity's worth) and holds
-it in its off hand.
+### 2. 成年猪灵整组交易
+成年猪灵一次捡起整组金锭（上限 64，即一堆掉落物的量），并握在副手上端详。
 
-The payout is **one independent piglin bartering loot roll per ingot held**, drawn from the real
-`minecraft:gameplay/piglin_bartering` loot table:
+产出规则是**每持有 1 块金锭，独立抽取 1 次猪灵交易战利品表**，数据来自真正的
+`minecraft:gameplay/piglin_bartering` 战利品表：
 
-| Ingots picked up | Loot rolls |
+| 拾取锭数 | 产出次数 |
 | --- | --- |
 | 1 | 1 |
 | 20 | 20 |
 | 64 | 64 |
 
-The ingots are consumed and vanish — exactly like vanilla, they never enter the piglin inventory.
+金锭本身会被消耗消失——和原版一致，不会进入猪灵背包。
 
-### 3. Piglins stand still while bartering
-Vanilla piglins stroll around while admiring gold and immediately wander off again when the barter
-ends. Here they stand perfectly still for the whole 6 second admire, then stay put for **2 more
-seconds** before wandering attempts resume.
+### 3. 交易期间原地不动
+原版猪灵端详金锭时会四处走动，交易结束后又立刻走开。本模组下它会在整个 6 秒端详期间完全静止，
+之后再原地停留 **2 秒**才恢复游走尝试。
 
-## Config
+## 配置
 
-`config/piglintradetweak-common.toml`, applied on `/reload` or restart:
+`config/piglintradetweak-common.toml`，改动即时生效，无需重启：
 
-| Key | Default | Meaning |
+| 键 | 默认值 | 含义 |
 | --- | --- | --- |
-| `babies.ignoreGoldIngots` | `true` | Babies never pick up gold ingots |
-| `adults.maxIngotsPerPickup` | `64` | Ingots taken from one item entity (1-64) |
-| `adults.oneRollPerIngot` | `true` | One loot roll per ingot; `false` = vanilla single roll |
-| `adults.admireTicks` | `119` | Admire duration in ticks (119 = 6 s) |
-| `movement.standStillWhileBartering` | `true` | Freeze in place while bartering |
-| `movement.wanderLockTicks` | `40` | Post-barter standstill in ticks (40 = 2 s) |
+| `babies.ignoreGoldIngots` | `true` | 幼年猪灵不捡金锭 |
+| `adults.maxIngotsPerPickup` | `64` | 单次从一堆掉落物中拾取的上限（1–64） |
+| `adults.oneRollPerIngot` | `true` | 每锭一次产出；`false` 则恢复原版单次产出 |
+| `adults.admireTicks` | `119` | 端详时长（刻），119 = 6 秒 |
+| `movement.standStillWhileBartering` | `true` | 交易时原地不动 |
+| `movement.wanderLockTicks` | `40` | 交易后静止时长（刻），40 = 2 秒 |
 
+## 游戏内配置与热重载
 
-## In-game config & hot reload
+三种修改方式，全部**即时生效**，无需重启：
 
-Settings can be changed three ways, all of which apply **immediately** - no restart:
+1. **模组列表界面** —— 本模组有 `Config` 按钮（NeoForge 内置配置界面，支持简体中文与英文）。
+2. **命令** —— `/piglintweak` 查看当前值，`/piglintweak adults maxIngotsPerPickup 16` 修改并保存，
+   例如 `/piglintweak babies ignoreGold false`。
+3. **直接改 TOML** —— `config/piglintradetweak-common.toml`。NeoForge 自带的文件监视器会在保存后读取新值，
+   日志中会打印生效后的配置。
 
-1. **Mod list screen** - the mod has a `Config` button (NeoForge's built-in spec UI, localized in English and
-   简体中文).
-2. **Command** - `/piglintweak` prints the current values, `/piglintweak adults maxIngotsPerPickup 16` changes
-   and persists one, e.g. `/piglintweak babies ignoreGold false`.
-3. **Editing the TOML directly** - `config/piglintradetweak-common.toml`. NeoForge's own file watcher picks the
-   change up on the next save and the log prints the new values.
+## 构建
 
-## Building
-
-Requires JDK 21.
+需要 JDK 21。
 
 ```
 ./gradlew build
 ```
 
-The jar lands in `build/libs/piglintradetweak.jar`.
+产物位于 `build/libs/piglintradetweak.jar`。
 
-## Testing notes
+## 测试记录
 
-Verified on a dedicated 1.21.1 / NeoForge 21.1.268 server via RCON:
+在 1.21.1 / NeoForge 21.1.268 专用服务器上通过 RCON 实测：
 
-- baby given 10 dropped ingots → inventory `[]`, ingots still on the ground
-- `/item replace entity <baby> container.0 with gold_ingot 16` → inventory `[{count:16, id:"gold_ingot"}]`
-- adult picks up 20 ingots in one go, holds `{count:20, id:"gold_ingot"}` in the off hand
-- admire lasts **6.00 s**, during which position never changes
-- 20 ingots → 20 loot rolls, 64 ingots → 64 rolls (verified with a single-item test loot table)
-- position stays frozen **2.03 s** after the gold is consumed, then wandering resumes
-- `maxIngotsPerPickup = 16` leaves the other 48 ingots on the ground
-- `oneRollPerIngot = false` restores the vanilla single roll
+- 幼年猪灵面对 10 块掉落金锭 → 背包为 `[]`，金锭仍在地上
+- `/item replace entity <幼年猪灵> container.0 with gold_ingot 16` → 背包为 `[{count:16, id:"gold_ingot"}]`
+- 成年猪灵一次捡起 20 块金锭，副手持有 `{count:20, id:"gold_ingot"}`
+- 端详持续 **6.00 秒**，期间坐标完全不变
+- 20 锭 → 20 次产出，64 锭 → 64 次产出（用单物品测试战利品表验证）
+- 金锭消耗后位置再静止 **2.03 秒**，之后恢复游走
+- `maxIngotsPerPickup = 16` 时，剩余 48 块金锭留在地上
+- `oneRollPerIngot = false` 恢复原版单次产出

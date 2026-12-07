@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "com.tamamo.piglintradetweak.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PiglinAiMixin",
+    "PiglinMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

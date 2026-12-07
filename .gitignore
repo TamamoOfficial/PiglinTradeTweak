@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Dev run directory: contains the local test world, logs and RCON password
+run/
+# Legacy match in case an older layout is checked out
+runs/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python bytecode from the local test helpers
+__pycache__/
+*.py[cod]
+
+# Misc
+*.log

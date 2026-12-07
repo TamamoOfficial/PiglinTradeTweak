@@ -1,0 +1,35 @@
+{
+  "piglintradetweak.configuration.title": "Piglin Trade Tweak Config",
+  "piglintradetweak.configuration.section.piglintradetweak.common.toml.title": "Piglin Trade Tweak",
+  "piglintradetweak.configuration.section.piglintradetweak.common.toml": "Settings for piglin bartering.",
+
+  "piglintradetweak.config.section.babies": "Baby piglins",
+  "piglintradetweak.config.section.babies.button": "Baby piglins",
+  "piglintradetweak.config.section.babies.tooltip": "How baby piglins treat gold ingots.",
+  "piglintradetweak.config.babies.ignoreGoldIngots": "Ignore gold ingots",
+  "piglintradetweak.config.babies.ignoreGoldIngots.tooltip": "Babies never pick gold ingots up from the ground.\nGold given with /item still goes into their inventory.",
+
+  "piglintradetweak.config.section.adults": "Adult piglins",
+  "piglintradetweak.config.section.adults.button": "Adult piglins",
+  "piglintradetweak.config.section.adults.tooltip": "How adult piglins barter.",
+  "piglintradetweak.config.adults.maxIngotsPerPickup": "Max ingots per pickup",
+  "piglintradetweak.config.adults.maxIngotsPerPickup.tooltip": "How many gold ingots are scooped up from one item entity at once.\nThe number of ingots held decides how many rolls happen.",
+  "piglintradetweak.config.adults.oneRollPerIngot": "One roll per ingot",
+  "piglintradetweak.config.adults.oneRollPerIngot.tooltip": "Roll the piglin bartering loot table once per ingot held.\n20 ingots pay out 20 rolls, a full stack 64.\nOff restores the vanilla single roll per trade.",
+  "piglintradetweak.config.adults.admireTicks": "Admire ticks",
+  "piglintradetweak.config.adults.admireTicks.tooltip": "How long the piglin looks at the gold before paying out.\n20 ticks = 1 second, 119 = vanilla 6 seconds.",
+
+  "piglintradetweak.config.section.movement": "Movement",
+  "piglintradetweak.config.section.movement.button": "Movement",
+  "piglintradetweak.config.section.movement.tooltip": "How piglins move while bartering.",
+  "piglintradetweak.config.movement.standStillWhileBartering": "Stand still while bartering",
+  "piglintradetweak.config.movement.standStillWhileBartering.tooltip": "Piglins hold still instead of wandering around while they barter.",
+  "piglintradetweak.config.movement.wanderLockTicks": "Post-barter wander lock",
+  "piglintradetweak.config.movement.wanderLockTicks.tooltip": "Ticks of forced standstill after the barter state ends.\n40 ticks = 2 seconds, 0 disables.",
+
+  "command.piglintradetweak.header": "Piglin Trade Tweak",
+  "command.piglintradetweak.entry": " %s = %s",
+  "command.piglintradetweak.set": "%s = %s (applied)",
+  "command.piglintradetweak.file": "File: %s",
+  "command.piglintradetweak.hint": "Edit the file or use /piglintweak - changes apply immediately, no restart needed."
+}

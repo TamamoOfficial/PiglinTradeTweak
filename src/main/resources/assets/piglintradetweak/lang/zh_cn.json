@@ -1,0 +1,35 @@
+{
+  "piglintradetweak.configuration.title": "猪灵交易调整 · 配置",
+  "piglintradetweak.configuration.section.piglintradetweak.common.toml.title": "猪灵交易调整",
+  "piglintradetweak.configuration.section.piglintradetweak.common.toml": "猪灵以物易物相关设置。",
+
+  "piglintradetweak.config.section.babies": "幼年猪灵",
+  "piglintradetweak.config.section.babies.button": "幼年猪灵",
+  "piglintradetweak.config.section.babies.tooltip": "幼年猪灵对金锭的处理方式。",
+  "piglintradetweak.config.babies.ignoreGoldIngots": "无视金锭",
+  "piglintradetweak.config.babies.ignoreGoldIngots.tooltip": "幼年猪灵不再主动捡起地上的金锭，因此也不会端详后把金锭凭空吞掉。\n用 /item 放入的金锭仍会进入其物品栏。",
+
+  "piglintradetweak.config.section.adults": "成年猪灵",
+  "piglintradetweak.config.section.adults.button": "成年猪灵",
+  "piglintradetweak.config.section.adults.tooltip": "成年猪灵以物易物的方式。",
+  "piglintradetweak.config.adults.maxIngotsPerPickup": "单次拾取上限",
+  "piglintradetweak.config.adults.maxIngotsPerPickup.tooltip": "一次能从一堆掉落物中捡起多少块金锭。\n捡起多少块，就产出多少次交易。",
+  "piglintradetweak.config.adults.oneRollPerIngot": "每锭一次产出",
+  "piglintradetweak.config.adults.oneRollPerIngot.tooltip": "每持有 1 块金锭，就独立抽取 1 次猪灵交易战利品表。\n20 块产出 20 次，整组 64 块产出 64 次。\n关闭则恢复原版一次交易一次产出。",
+  "piglintradetweak.config.adults.admireTicks": "端详时长（刻）",
+  "piglintradetweak.config.adults.admireTicks.tooltip": "猪灵端详金锭多久之后才丢出交换物。\n20 刻 = 1 秒，119 = 原版 6 秒。",
+
+  "piglintradetweak.config.section.movement": "移动",
+  "piglintradetweak.config.section.movement.button": "移动",
+  "piglintradetweak.config.section.movement.tooltip": "猪灵在交易过程中的移动方式。",
+  "piglintradetweak.config.movement.standStillWhileBartering": "交易时原地不动",
+  "piglintradetweak.config.movement.standStillWhileBartering.tooltip": "猪灵端详金锭时保持原地不动，而不是像原版那样缓慢四处走动。",
+  "piglintradetweak.config.movement.wanderLockTicks": "交易后静止时长（刻）",
+  "piglintradetweak.config.movement.wanderLockTicks.tooltip": "交易状态结束后还要原地静止多久才开始游走。\n40 刻 = 2 秒，0 为关闭。",
+
+  "command.piglintradetweak.header": "猪灵交易调整",
+  "command.piglintradetweak.entry": " %s = %s",
+  "command.piglintradetweak.set": "%s = %s（已生效）",
+  "command.piglintradetweak.file": "配置文件：%s",
+  "command.piglintradetweak.hint": "直接改配置文件或使用 /piglintweak，改动立即生效，无需重启。"
+}
